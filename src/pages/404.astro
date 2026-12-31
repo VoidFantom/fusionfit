@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The requested page could not be found on the Fusion Fit Hazratganj website."
+>
+  <section class="site-container py-20 sm:py-28 lg:py-36">
+    <div class="max-w-lg space-y-5">
+      <p class="text-sm text-ink-muted tabular-nums">404</p>
+      <h1 class="font-display text-[clamp(2rem,1.4rem+2vw,3rem)] font-semibold tracking-[-0.03em] text-ink">
+        Page not found
+      </h1>
+      <p class="text-base leading-relaxed text-ink-muted">
+        The page you followed does not exist or may have moved. Head back to the homepage or browse facilities and contact details below.
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="/" class="btn-primary">Return home</a>
+        <a href="/contact" class="btn-secondary">Contact details</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

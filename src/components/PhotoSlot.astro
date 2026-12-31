@@ -1,0 +1,83 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { Image as ImageIcon } from '@lucide/astro';
+
+const {
+  name,
+  alt,
+  caption,
+  ratio = '16/10',
+  aspectClass = 'aspect-[16/10]',
+  width = 1200,
+  height = 750,
+  loading = 'lazy',
+  fetchpriority,
+  objectPosition = 'object-center',
+  class: className = '',
+  compact = false,
+  fill = false,
+} = Astro.props;
+
+const SUPPORTED_EXTS = ['.avif', '.webp', '.jpg', '.jpeg', '.png'];
+const publicImagesDir = path.join(process.cwd(), 'public', 'images');
+
+let resolvedSrc = null;
+for (const ext of SUPPORTED_EXTS) {
+  const candidate = path.join(publicImagesDir, `${name}${ext}`);
+  if (fs.existsSync(candidate)) {
+    resolvedSrc = `/images/${name}${ext}`;
+    break;
+  }
+}
+
+const sizingClass = fill ? `${aspectClass} w-full lg:h-full lg:min-h-[30rem]` : aspectClass;
+---
+
+{resolvedSrc ? (
+  <div class:list={['relative overflow-hidden rounded-[var(--radius-frame)] bg-surface', sizingClass, className]}>
+    <img
+      src={resolvedSrc}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding={loading === 'eager' ? 'sync' : 'async'}
+      fetchpriority={fetchpriority}
+      class:list={['h-full w-full object-cover', objectPosition]}
+    />
+  </div>
+) : (
+  <div
+    class:list={[
+      'photo-matte flex flex-col justify-between rounded-[var(--radius-frame)]',
+      sizingClass,
+      compact ? 'p-4 sm:p-5' : 'p-5 sm:p-7',
+      className,
+    ]}
+    data-photo-slot={name}
+  >
+    <!-- Subtle architectural corner registration marks -->
+    <span aria-hidden="true" class="pointer-events-none absolute top-3 start-3 h-3 w-3 border-t border-s border-ink-subtle/35"></span>
+    <span aria-hidden="true" class="pointer-events-none absolute top-3 end-3 h-3 w-3 border-t border-e border-ink-subtle/35"></span>
+    <span aria-hidden="true" class="pointer-events-none absolute bottom-3 start-3 h-3 w-3 border-b border-s border-ink-subtle/35"></span>
+    <span aria-hidden="true" class="pointer-events-none absolute bottom-3 end-3 h-3 w-3 border-b border-e border-ink-subtle/35"></span>
+
+    <div class="flex items-center justify-between gap-3 text-ink-subtle">
+      <span class="inline-flex items-center gap-2 text-xs font-medium tracking-wide">
+        <ImageIcon size={15} stroke-width={1.75} aria-hidden="true" class="shrink-0 text-accent/85" />
+        <span>Authentic photo slot</span>
+      </span>
+      <span class="text-xs tabular-nums text-ink-subtle">{ratio}</span>
+    </div>
+
+    <div class="mt-auto pt-8 max-w-md">
+      <p class:list={['font-medium leading-snug text-ink', compact ? 'text-sm' : 'text-base sm:text-lg']}>
+        {caption}
+      </p>
+      <p class:list={['mt-1.5 text-ink-muted', compact ? 'text-xs' : 'text-sm']}>
+        Add <span class="text-ink/90 font-medium break-all">public/images/{name}.jpg</span>
+      </p>
+    </div>
+  </div>
+)}

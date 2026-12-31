@@ -1,0 +1,38 @@
+---
+import { SITE } from '../data/site.js';
+
+const { compact = false } = Astro.props;
+---
+
+<table class="w-full border-collapse text-start">
+  <caption class="visually-hidden">Fusion Fit Hazratganj operating hours</caption>
+  <thead>
+    <tr class="border-b border-rule">
+      <th scope="col" class="pb-3 pe-4 text-start text-xs font-medium text-ink-muted">Day</th>
+      <th scope="col" class="pb-3 text-end text-xs font-medium text-ink-muted">Hours</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-rule/75">
+    {SITE.hours.map((entry) => (
+      <tr>
+        <th
+          scope="row"
+          class:list={[
+            'pe-4 text-start font-normal text-ink',
+            compact ? 'py-3 text-sm' : 'py-4 text-base',
+          ]}
+        >
+          {compact ? entry.shortDays : entry.days}
+        </th>
+        <td
+          class:list={[
+            'text-end font-medium text-ink tabular-nums whitespace-nowrap',
+            compact ? 'py-3 text-sm' : 'py-4 text-base',
+          ]}
+        >
+          {entry.time}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

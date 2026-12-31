@@ -1,0 +1,284 @@
+---
+import { Menu, X, Phone, MessageCircle, MapPin } from '@lucide/astro';
+import BrandMark from './BrandMark.astro';
+import { SITE } from '../data/site.js';
+
+const { currentPath = '/' } = Astro.props;
+
+const normalizedCurrent =
+  currentPath.length > 1 && currentPath.endsWith('/')
+    ? currentPath.slice(0, -1)
+    : currentPath;
+
+function isActive(href) {
+  if (href === '/') return normalizedCurrent === '/';
+  return normalizedCurrent === href || normalizedCurrent.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-rule/80 bg-ground/95 backdrop-blur-sm">
+  <div class="site-container flex min-h-[4.75rem] items-center justify-between gap-4 py-2">
+    <a
+      href="/"
+      class="inline-flex min-h-[44px] items-center gap-3 rounded-[var(--radius-control)] pe-2 text-ink no-underline transition-colors hover:text-accent shrink-0"
+    >
+      <BrandMark size={30} />
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink">
+          {SITE.name}
+        </span>
+        <span class="mt-1 text-[0.75rem] font-normal text-ink-muted">
+          Hazratganj
+        </span>
+      </span>
+    </a>
+
+    <!-- Single primary navigation landmark (desktop inline list + mobile drawer trigger) -->
+    <nav aria-label="Primary" class="flex items-center gap-2 lg:gap-7">
+      <ul class="hidden lg:flex lg:items-center lg:gap-6 list-none m-0 p-0">
+        {SITE.navigation.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'inline-flex min-h-[44px] items-center px-1 text-[0.9375rem] font-medium no-underline transition-colors border-b-2',
+                  active
+                    ? 'border-accent text-ink'
+                    : 'border-transparent text-ink-muted hover:text-ink hover:border-rule-interactive',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <a href="/membership" class="btn-primary hidden lg:inline-flex px-4 py-2 min-h-[42px] text-[0.875rem] shrink-0">
+        Membership enquiry
+      </a>
+
+      <button
+        id="drawer-open"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex lg:hidden min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[var(--radius-control)] border border-rule-interactive bg-surface/60 px-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent cursor-pointer"
+      >
+        <Menu size={19} stroke-width={1.75} aria-hidden="true" />
+        <span>Menu</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Native <dialog> swipeable mobile navigation drawer -->
+<dialog
+  id="mobile-nav-drawer"
+  class="nav-drawer lg:hidden"
+  aria-label="Site navigation"
+>
+  <div class="nav-drawer-scroller">
+    <div class="nav-drawer-sheet">
+      <div class="flex items-center justify-between gap-4 border-b border-rule px-5 py-4">
+        <a
+          href="/"
+          class="inline-flex min-h-[44px] items-center gap-2.5 text-ink no-underline"
+        >
+          <BrandMark size={26} />
+          <span class="font-display text-base font-semibold tracking-[-0.02em]">
+            {SITE.name}
+          </span>
+        </a>
+        <button
+          id="drawer-close"
+          type="button"
+          autofocus
+          aria-label="Close menu"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-control)] border border-rule-interactive text-ink transition-colors hover:border-accent hover:text-accent cursor-pointer"
+        >
+          <X size={20} stroke-width={1.75} aria-hidden="true" />
+        </button>
+      </div>
+
+      <nav aria-label="Mobile menu" class="px-5 py-6">
+        <ul class="flex flex-col divide-y divide-rule/70 list-none m-0 p-0">
+          {SITE.navigation.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'flex min-h-[52px] items-center justify-between py-2 text-lg font-display font-medium no-underline transition-colors',
+                    active ? 'text-accent' : 'text-ink hover:text-accent',
+                  ]}
+                  data-drawer-link
+                >
+                  <span>{item.label}</span>
+                  {active && (
+                    <span class="text-xs font-sans font-medium text-accent border border-accent/60 rounded-[var(--radius-control)] px-2 py-0.5">
+                      Current
+                    </span>
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div class="border-t border-rule bg-ground px-5 py-5 space-y-3">
+        <a href={SITE.contact.phoneHref} class="btn-primary w-full justify-center">
+          <Phone size={17} stroke-width={1.85} aria-hidden="true" />
+          <span class="tabular-nums">Call {SITE.contact.phoneDisplay}</span>
+        </a>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a
+            href={SITE.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary px-3 text-sm"
+          >
+            <MessageCircle size={16} stroke-width={1.75} aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+          <a
+            href={SITE.maps.directionsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary px-3 text-sm"
+          >
+            <MapPin size={16} stroke-width={1.75} aria-hidden="true" />
+            <span>Directions</span>
+          </a>
+        </div>
+        <p class="pt-1 text-xs leading-relaxed text-ink-muted">
+          {SITE.address.line1}, {SITE.address.locality}
+        </p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const openBtn = document.getElementById('drawer-open');
+  const closeBtn = document.getElementById('drawer-close');
+  const scroller = drawer?.querySelector('.nav-drawer-scroller');
+  const sheet = drawer?.querySelector('.nav-drawer-sheet');
+
+  if (drawer && openBtn && closeBtn && scroller && sheet) {
+    let hasReachedOpen = false;
+    let isClosing = false;
+    let closeFallbackTimer;
+
+    const supportsScrollTimeline = CSS.supports('animation-timeline: scroll()');
+    const supportsInitialTarget = CSS.supports('scroll-initial-target', 'nearest');
+
+    if (!supportsScrollTimeline) {
+      scroller.addEventListener('scroll', () => {
+        const w = sheet.offsetWidth || 1;
+        const ratio = Math.max(0, Math.min(1, scroller.scrollLeft / w));
+        drawer.style.setProperty('--drawer-backdrop', String(ratio));
+      }, { passive: true });
+    }
+
+    async function openDrawer() {
+      clearTimeout(closeFallbackTimer);
+      hasReachedOpen = false;
+      isClosing = false;
+      drawer.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+
+      if (!supportsInitialTarget) {
+        scroller.scrollTo({ left: 0, behavior: 'instant' });
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve))
+        );
+      }
+
+      if (drawer.open && !isClosing) {
+        scroller.scrollTo({ left: sheet.offsetWidth, behavior: 'auto' });
+      }
+    }
+
+    function closeDrawer() {
+      if (!drawer.open) return;
+      isClosing = true;
+      scroller.scrollTo({ left: 0, behavior: 'auto' });
+      clearTimeout(closeFallbackTimer);
+      closeFallbackTimer = setTimeout(() => {
+        if (isClosing && drawer.open) {
+          finalizeClose();
+        }
+      }, 450);
+    }
+
+    function finalizeClose() {
+      clearTimeout(closeFallbackTimer);
+      hasReachedOpen = false;
+      isClosing = false;
+      if (drawer.open) drawer.close();
+      openBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry || !drawer.open) return;
+        const threshold = Math.max(0.001, 1 / Math.max(window.innerWidth, 1));
+        if (entry.intersectionRatio >= 0.95 && !isClosing) {
+          hasReachedOpen = true;
+          openBtn.setAttribute('aria-expanded', 'true');
+        } else if (entry.intersectionRatio < threshold && (isClosing || hasReachedOpen)) {
+          finalizeClose();
+        }
+      },
+      { root: drawer, threshold: [0.005, 0.95] }
+    );
+    observer.observe(sheet);
+
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('click', (event) => {
+      if (!sheet.contains(event.target)) {
+        closeDrawer();
+      }
+    });
+
+    drawer.addEventListener('cancel', (event) => {
+      if (event.cancelable) {
+        event.preventDefault();
+        closeDrawer();
+      }
+    });
+
+    drawer.addEventListener('close', () => {
+      clearTimeout(closeFallbackTimer);
+      hasReachedOpen = false;
+      isClosing = false;
+      openBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Close immediately before following an internal link so state resets cleanly
+    drawer.querySelectorAll('a[data-drawer-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        finalizeClose();
+      });
+    });
+
+    // Close drawer cleanly if resized above mobile breakpoint
+    const desktopMedia = window.matchMedia('(min-width: 64rem)');
+    desktopMedia.addEventListener('change', (event) => {
+      if (event.matches && drawer.open) {
+        finalizeClose();
+      }
+    });
+  }
+</script>

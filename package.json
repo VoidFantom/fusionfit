@@ -1,0 +1,19 @@
+{
+  "name": "fusion-fit-hazratganj",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent demonstration website for Fusion Fit Gym, Hazratganj, Lucknow.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@lucide/astro": "^1.97.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
