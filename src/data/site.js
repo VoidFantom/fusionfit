@@ -1,3 +1,13 @@
+const inrFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0,
+});
+
+export function formatINR(amount) {
+  return inrFormatter.format(amount);
+}
+
 export const SITE = {
   name: 'Fusion Fit',
   branch: 'Hazratganj, Lucknow',
@@ -15,7 +25,7 @@ export const SITE = {
     whatsappHref:
       'https://wa.me/919129133331?text=Hello%20Fusion%20Fit%20Hazratganj%2C%20I%20would%20like%20to%20enquire%20about%20membership%20details%20and%20visiting%20the%20gym.',
     whatsappMembershipHref:
-      'https://wa.me/919129133331?text=Hello%20Fusion%20Fit%20Hazratganj%2C%20could%20you%20please%20share%20current%20membership%20options%20and%20fees%3F',
+      'https://wa.me/919129133331?text=Hello%20Fusion%20Fit%20Hazratganj%2C%20could%20you%20please%20share%20joining%20details%20for%20your%20membership%20plans%3F',
   },
   address: {
     line1: '2nd Floor, 12, Ashok Marg',
@@ -53,78 +63,119 @@ export const SITE = {
       schemaDays: ['Sunday'],
     },
   ],
+  media: {
+    heroVideo: '/videos/fusion-fit-hero.mp4',
+    heroPoster: '/images/fusion-fit/main-gym-floor.jpg',
+    mainFloor: '/images/fusion-fit/main-gym-floor.jpg',
+    freeWeights: '/images/fusion-fit/free-weights-bench-zone.jpg',
+    strengthFloor: '/images/fusion-fit/strength-machines-floor.jpg',
+    benchPress: '/images/fusion-fit/bench-press-barbell.jpg',
+    cardio: '/images/fusion-fit/cardio-ellipticals.jpg',
+    openFloor: '/images/fusion-fit/functional-studio-floor.jpg',
+    community: '/images/fusion-fit/members-group-session.jpg',
+  },
+  membershipPlans: [
+    {
+      id: '1-month',
+      duration: '1 Month',
+      months: 1,
+      price: 3000,
+      lowestMonthly: false,
+    },
+    {
+      id: '3-months',
+      duration: '3 Months',
+      months: 3,
+      price: 8000,
+      lowestMonthly: false,
+    },
+    {
+      id: '6-months',
+      duration: '6 Months',
+      months: 6,
+      price: 12000,
+      lowestMonthly: false,
+    },
+    {
+      id: '12-months',
+      duration: '12 Months',
+      months: 12,
+      price: 15000,
+      lowestMonthly: true,
+    },
+  ],
   verifiedFacilities: [
     {
       id: 'cardio',
       name: 'Cardio equipment',
-      summary: 'Dedicated machines for endurance work, warm-ups and steady conditioning.',
+      summary: 'Dedicated machines for endurance and warm-ups.',
     },
     {
       id: 'strength',
       name: 'Strength training equipment',
-      summary: 'Resistance machines supporting full-body strength sessions across muscle groups.',
+      summary: 'Full-body resistance machines.',
     },
     {
       id: 'dumbbells',
       name: 'Dumbbells',
-      summary: 'Free-weight dumbbells for unilateral pressing, pulling and accessory training.',
+      summary: 'Free-weight rack for compound and accessory lifts.',
     },
     {
       id: 'barbells',
       name: 'Barbells',
-      summary: 'Standard barbell setups suited to compound lifts and progressive strength work.',
+      summary: 'Standard barbell setups for strength progression.',
     },
     {
       id: 'bench-press',
       name: 'Bench press',
-      summary: 'Bench press stations paired with barbells and weight plates.',
+      summary: 'Dedicated bench press stations.',
     },
     {
       id: 'weight-plates',
       name: 'Weight plates',
-      summary: 'Range of weight plates ready to load across bars and plate-loaded stations.',
+      summary: 'Organised plates for barbells and loaded stations.',
     },
     {
       id: 'sauna',
       name: 'Sauna',
-      summary: 'On-site sauna available to unwind and recover after training.',
+      summary: 'On-site sauna for post-workout recovery.',
     },
     {
       id: 'lockers',
       name: 'Lockers',
-      summary: 'Locker space so belongings stay secure during your workout.',
+      summary: 'Storage for personal belongings while training.',
     },
     {
       id: 'showers',
       name: 'Showers and restrooms',
-      summary: 'Clean shower and restroom facilities for members heading straight out after training.',
+      summary: 'Clean showers and restrooms on site.',
     },
     {
       id: 'parking',
       name: 'Parking',
-      summary: 'Parking access available for visitors coming to Ashok Marg.',
+      summary: 'Parking access on Ashok Marg.',
     },
   ],
   reviewThemes: [
     {
       title: 'Cleanliness',
-      note: 'Reviewers frequently note clean training areas and well-kept shared spaces.',
+      note: 'Well-kept floor and shared areas.',
     },
     {
       title: 'Well-maintained equipment',
-      note: 'Regularly praised for keeping cardio, strength and free-weight gear in reliable working order.',
+      note: 'Reliable cardio, strength and free-weight gear.',
     },
     {
       title: 'Helpful trainers',
-      note: 'Visitors mention approachable trainers willing to assist on the floor.',
+      note: 'Approachable guidance on the training floor.',
     },
     {
       title: 'Friendly staff',
-      note: 'Front-desk and floor staff are consistently described as welcoming and courteous.',
+      note: 'Welcoming front-desk and floor team.',
     },
     {
       title: 'Spacious environment',
-      note: 'Members appreciate having comfortable room to move between zones while training.',
+      note: 'Comfortable room between training zones.',
     },
   ],
   navigation: [
@@ -135,6 +186,11 @@ export const SITE = {
     { label: 'Contact', href: '/contact' },
   ],
 };
+
+export function planWhatsAppHref(plan) {
+  const msg = `Hello Fusion Fit Hazratganj, I would like to enquire about the ${plan.duration} membership (${formatINR(plan.price)}).`;
+  return `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+}
 
 /**
  * Generates Schema.org ExerciseGym JSON-LD using strictly verified business information.
@@ -170,6 +226,16 @@ export function buildLocalBusinessSchema(canonicalUrl) {
       name: facility.name,
       value: true,
     })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Membership Plans',
+      itemListElement: SITE.membershipPlans.map((plan) => ({
+        '@type': 'Offer',
+        name: `${plan.duration} Membership`,
+        price: plan.price,
+        priceCurrency: 'INR',
+      })),
+    },
     hasMap: SITE.maps.directionsHref,
   };
 

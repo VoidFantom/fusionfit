@@ -1,0 +1,83 @@
+---
+import { MessageCircle } from '@lucide/astro';
+import { SITE, formatINR, planWhatsAppHref } from '../data/site.js';
+
+const {
+  compact = false,
+  showFooterLink = false,
+  headingLevel = 'h3',
+} = Astro.props;
+
+const HeadingTag = headingLevel;
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+  {SITE.membershipPlans.map((plan, index) => {
+    const monthlyEquivalent = Math.round(plan.price / plan.months);
+    const isHighlighted = plan.lowestMonthly;
+    return (
+      <article
+        data-reveal
+        style={`--reveal-delay: ${index * 65}ms`}
+        class:list={[
+          'relative flex flex-col justify-between rounded-[var(--radius-frame)] border transition-colors',
+          compact ? 'p-5 sm:p-6' : 'p-6 sm:p-7',
+          isHighlighted
+            ? 'border-accent bg-surface-elevated'
+            : 'border-rule bg-ground/70 hover:border-rule-interactive',
+        ]}
+      >
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2 min-h-[1.5rem]">
+            <HeadingTag class="font-display text-lg font-semibold text-ink">
+              {plan.duration}
+            </HeadingTag>
+            {isHighlighted && (
+              <span class="rounded-[var(--radius-control)] border border-accent/60 bg-accent/12 px-2 py-0.5 text-[0.6875rem] font-semibold text-accent whitespace-nowrap">
+                Lowest monthly cost
+              </span>
+            )}
+          </div>
+
+          <div class="space-y-1">
+            <p class="font-display text-[clamp(2rem,1.6rem+1vw,2.5rem)] font-semibold leading-none tracking-[-0.03em] text-ink tabular-nums">
+              {formatINR(plan.price)}
+            </p>
+            <p class="text-sm text-ink-muted tabular-nums">
+              {plan.months === 1
+                ? 'Total for 1 month'
+                : `${formatINR(monthlyEquivalent)} / month equivalent`}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-7 pt-5 border-t border-rule/80">
+          <a
+            href={planWhatsAppHref(plan)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Enquire about ${plan.duration} membership on WhatsApp`}
+            class:list={[
+              'w-full justify-center text-sm',
+              isHighlighted ? 'btn-primary' : 'btn-secondary',
+            ]}
+          >
+            <MessageCircle size={15} stroke-width={1.85} aria-hidden="true" />
+            <span>Enquire</span>
+          </a>
+        </div>
+      </article>
+    );
+  })}
+</div>
+
+<div class="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm text-ink-subtle">
+  <p>
+    Listed prices supplied for Fusion Fit Hazratganj. Contact the front desk to confirm current joining details.
+  </p>
+  {showFooterLink && (
+    <a href="/membership" class="text-link shrink-0 min-h-[36px] text-sm">
+      Full membership details
+    </a>
+  )}
+</div>

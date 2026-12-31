@@ -1,0 +1,179 @@
+---
+import { MapPin, Star, Pause, Play } from '@lucide/astro';
+import { SITE, formatINR } from '../data/site.js';
+
+const lowestTotalPlan = SITE.membershipPlans[0];
+---
+
+<section class="relative flex min-h-[min(94svh,56rem)] w-full flex-col justify-end overflow-hidden bg-ground border-b border-rule/80">
+  <!-- Background authentic photograph fallback (always visible immediately as LCP & under reduced motion) -->
+  <img
+    src={SITE.media.heroPoster}
+    alt="Main gym floor at Fusion Fit Hazratganj, Lucknow"
+    width="1600"
+    height="1067"
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync"
+    class="absolute inset-0 h-full w-full object-cover object-center hero-video"
+  />
+
+  <!-- Full-bleed looping background hero video (hidden under reduced motion via JS) -->
+  <video
+    id="hero-bg-video"
+    class="absolute inset-0 h-full w-full object-cover object-center hero-video opacity-0 transition-opacity duration-700"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={SITE.media.heroPoster}
+    aria-hidden="true"
+  >
+    <source src={SITE.media.heroVideo} type="video/mp4" />
+  </video>
+
+  <!-- Layered directional dark slate scrim for strong typography contrast -->
+  <div aria-hidden="true" class="hero-scrim pointer-events-none absolute inset-0"></div>
+
+  <!-- Foreground content anchored cleanly over the video -->
+  <div class="relative z-10 site-container pt-28 sm:pt-32 lg:pt-36 pb-10 sm:pb-12 lg:pb-14 flex flex-col justify-end gap-10 lg:gap-12">
+    <div class="max-w-2xl space-y-5 hero-enter">
+      <p class="inline-flex items-center gap-2 text-sm font-medium text-ink/90">
+        <MapPin size={15} stroke-width={1.85} class="text-accent shrink-0" aria-hidden="true" />
+        <span>Ashok Marg, Hazratganj, Lucknow</span>
+      </p>
+
+      <h1 class="font-display text-[clamp(2.5rem,1.4rem+3.8vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-ink max-w-[14ch]">
+        Built for serious daily training
+      </h1>
+
+      <p class="max-w-[44ch] text-base sm:text-lg leading-relaxed text-ink/85">
+        Cardio, strength machines, free weights and sauna. Open until 11:30 PM Monday to Saturday.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="#membership-pricing" class="btn-primary">
+          View membership plans
+        </a>
+        <a href="/facilities" class="btn-secondary">
+          Explore facilities
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom bar: verified highlights + WCAG 2.2.2 video pause/play control -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-t border-ink/18 pt-6 hero-enter-delayed">
+      <dl class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-x-8 gap-y-4">
+        <div>
+          <dt class="text-xs text-ink-muted">Google rating</dt>
+          <dd class="mt-1 flex items-center gap-1.5 font-display text-lg sm:text-xl font-semibold text-ink tabular-nums">
+            <Star size={16} stroke-width={1.75} class="text-accent fill-accent shrink-0" aria-hidden="true" />
+            <span>{SITE.rating.value}/{SITE.rating.scale}</span>
+            <span class="text-xs font-sans font-normal text-ink-muted">({SITE.rating.reviewCount})</span>
+          </dd>
+        </div>
+
+        <div>
+          <dt class="text-xs text-ink-muted">Mon–Sat</dt>
+          <dd class="mt-1 text-sm sm:text-base font-semibold text-ink tabular-nums">
+            6:00 AM – 11:30 PM
+          </dd>
+        </div>
+
+        <div>
+          <dt class="text-xs text-ink-muted">Sunday</dt>
+          <dd class="mt-1 text-sm sm:text-base font-semibold text-ink tabular-nums">
+            8:00 AM – 4:00 PM
+          </dd>
+        </div>
+
+        <div>
+          <dt class="text-xs text-ink-muted">1-month plan</dt>
+          <dd class="mt-1 text-sm sm:text-base font-semibold text-accent tabular-nums">
+            {formatINR(lowestTotalPlan.price)}
+          </dd>
+        </div>
+      </dl>
+
+      <button
+        id="hero-video-toggle"
+        type="button"
+        class="inline-flex min-h-[44px] items-center gap-2 self-start sm:self-end rounded-[var(--radius-control)] border border-ink/35 bg-ground/65 px-3.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent cursor-pointer shrink-0"
+      >
+        <Pause size={14} stroke-width={2} aria-hidden="true" data-icon-pause />
+        <Play size={14} stroke-width={2} aria-hidden="true" class="hidden" data-icon-play />
+        <span data-label>Pause video</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const video = document.getElementById('hero-bg-video');
+  const toggleBtn = document.getElementById('hero-video-toggle');
+
+  if (video instanceof HTMLVideoElement && toggleBtn) {
+    const labelEl = toggleBtn.querySelector('[data-label]');
+    const pauseIcon = toggleBtn.querySelector('[data-icon-pause]');
+    const playIcon = toggleBtn.querySelector('[data-icon-play]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function syncControl(isPlaying) {
+      if (labelEl) labelEl.textContent = isPlaying ? 'Pause video' : 'Play video';
+      pauseIcon?.classList.toggle('hidden', !isPlaying);
+      playIcon?.classList.toggle('hidden', isPlaying);
+    }
+
+    function showVideoFrame() {
+      video.classList.remove('opacity-0');
+    }
+
+    if (reducedMotion.matches) {
+      video.pause();
+      video.classList.add('opacity-0');
+      syncControl(false);
+    } else {
+      video.addEventListener('canplay', () => {
+        if (!video.paused) showVideoFrame();
+      }, { once: true });
+
+      video.addEventListener('playing', showVideoFrame);
+
+      video.addEventListener('error', () => {
+        video.classList.add('opacity-0');
+        toggleBtn.hidden = true;
+      });
+
+      // Attempt autoplay; keep crisp poster photo visible if browser blocks autoplay
+      video.play().then(() => {
+        showVideoFrame();
+        syncControl(true);
+      }).catch(() => {
+        syncControl(false);
+      });
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      if (video.paused) {
+        video.play().then(() => {
+          showVideoFrame();
+          syncControl(true);
+        }).catch(() => {
+          syncControl(false);
+        });
+      } else {
+        video.pause();
+        syncControl(false);
+      }
+    });
+
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        video.pause();
+        video.classList.add('opacity-0');
+        syncControl(false);
+      }
+    });
+  }
+</script>

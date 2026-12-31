@@ -8,6 +8,7 @@ const {
   title,
   description,
   includeSchema = false,
+  overlayHeader = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Gym in Hazratganj, Lucknow`;
@@ -34,8 +35,14 @@ const schemaJson = includeSchema ? JSON.stringify(buildLocalBusinessSchema(canon
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={SITE.media.mainFloor} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:locale" content="en_IN" />
+
+    <!-- Preload main floor hero poster for faster LCP -->
+    {overlayHeader && (
+      <link rel="preload" as="image" href={SITE.media.heroPoster} fetchpriority="high" />
+    )}
 
     <!-- Fonts: Archivo (display) and Instrument Sans (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,10 +58,42 @@ const schemaJson = includeSchema ? JSON.stringify(buildLocalBusinessSchema(canon
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <Header currentPath={Astro.url.pathname} />
+    <Header currentPath={Astro.url.pathname} overlay={overlayHeader} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />
+
+    <script>
+      // Progressive scroll-reveal observer (elements remain visible by default if reduced motion or no JS)
+      const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      const revealNodes = document.querySelectorAll('[data-reveal]');
+
+      if (prefersMotion && revealNodes.length > 0 && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-ready');
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+        );
+
+        revealNodes.forEach((el) => {
+          // Immediately reveal anything already in the viewport on load
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.96) {
+            el.classList.add('is-revealed');
+          } else {
+            observer.observe(el);
+          }
+        });
+      }
+    </script>
   </body>
 </html>

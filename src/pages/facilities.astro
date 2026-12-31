@@ -5,284 +5,243 @@ import PhotoSlot from '../components/PhotoSlot.astro';
 import { SITE } from '../data/site.js';
 
 const freeWeightItems = [
-  {
-    name: 'Dumbbells',
-    detail: 'Free-weight dumbbell setups supporting pressing, rowing, shoulder and single-arm accessory exercises.',
-  },
-  {
-    name: 'Barbells',
-    detail: 'Barbells suited to foundational compound movements and steady progressive resistance training.',
-  },
-  {
-    name: 'Bench press',
-    detail: 'Dedicated bench press stations ready for barbell and free-weight upper-body sessions.',
-  },
-  {
-    name: 'Weight plates',
-    detail: 'Plates organised for quick loading across barbells and plate-loaded training equipment.',
-  },
+  { name: 'Dumbbells', detail: 'Full rack for pressing, pulling and accessory work.' },
+  { name: 'Barbells', detail: 'Compound lifting and progressive strength training.' },
+  { name: 'Bench press', detail: 'Dedicated flat, incline and decline bench stations.' },
+  { name: 'Weight plates', detail: 'Organised racks next to benches and loaded machines.' },
 ];
 
 const practicalAmenities = [
   {
     name: 'Lockers',
-    photo: 'facilities-lockers',
-    alt: 'Locker area inside Fusion Fit Hazratganj',
-    caption: 'Member locker area',
     icon: Lock,
-    detail: 'Dedicated storage lockers keep bags and personal essentials secure while you train.',
+    detail: 'Secure storage for bags and personal items while training.',
   },
   {
     name: 'Showers and restrooms',
-    photo: 'facilities-showers',
-    alt: 'Showers and restrooms at Fusion Fit Hazratganj',
-    caption: 'Shower and restroom facilities',
     icon: Droplets,
-    detail: 'Clean shower and restroom access for members commuting before work or heading out afterwards.',
+    detail: 'Clean shower and restroom access inside the branch.',
   },
   {
     name: 'Parking',
-    photo: 'facilities-parking',
-    alt: 'Parking access near Fusion Fit on Ashok Marg, Hazratganj',
-    caption: 'Parking area on Ashok Marg',
     icon: Car,
-    detail: 'On-site parking access makes arriving at the Prem Nagar branch straightforward.',
+    detail: 'On-site parking access on Ashok Marg, Prem Nagar.',
   },
 ];
 ---
 
 <BaseLayout
   title="Facilities"
-  description="Explore verified facilities at Fusion Fit Hazratganj: cardio equipment, strength training machines, dumbbells, barbells, bench press, weight plates, sauna, lockers, showers and parking."
+  description="Authentic photos and verified facilities at Fusion Fit Hazratganj: cardio, strength machines, dumbbells, barbells, bench press, weight plates, sauna, lockers, showers and parking."
 >
-  <!-- Page intro + quiet section jump nav -->
+  <!-- Page intro + quiet jump nav -->
   <section class="border-b border-rule/80 bg-ground">
-    <div class="site-container py-14 sm:py-20 space-y-8">
-      <div class="max-w-2xl space-y-4">
+    <div class="site-container py-12 sm:py-16 space-y-6 hero-enter">
+      <div class="max-w-2xl space-y-3">
         <h1 class="font-display text-[clamp(2.15rem,1.4rem+2.5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
           Facilities and equipment
         </h1>
-        <p class="text-base sm:text-lg leading-relaxed text-ink-muted">
-          Cardio conditioning, machine-based strength training, free weights, sauna recovery and practical amenities under one roof on Ashok Marg.
+        <p class="text-base sm:text-lg text-ink-muted">
+          Cardio, strength machines, free weights, sauna recovery and practical amenities.
         </p>
       </div>
 
-      <nav aria-label="Facility sections" class="border-t border-rule pt-4">
+      <nav aria-label="Facility sections" class="border-t border-rule pt-3">
         <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 list-none m-0 p-0">
-          <li>
-            <a href="#cardio" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline transition-colors hover:text-accent">
-              Cardio
-            </a>
-          </li>
-          <li>
-            <a href="#strength" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline transition-colors hover:text-accent">
-              Strength
-            </a>
-          </li>
-          <li>
-            <a href="#free-weights" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline transition-colors hover:text-accent">
-              Free weights
-            </a>
-          </li>
-          <li>
-            <a href="#sauna" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline transition-colors hover:text-accent">
-              Sauna
-            </a>
-          </li>
-          <li>
-            <a href="#amenities" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline transition-colors hover:text-accent">
-              Amenities
-            </a>
-          </li>
+          <li><a href="#cardio" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline hover:text-accent">Cardio</a></li>
+          <li><a href="#strength" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline hover:text-accent">Strength</a></li>
+          <li><a href="#free-weights" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline hover:text-accent">Free weights</a></li>
+          <li><a href="#open-floor" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline hover:text-accent">Open floor</a></li>
+          <li><a href="#sauna" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline hover:text-accent">Sauna</a></li>
+          <li><a href="#amenities" class="inline-flex min-h-[40px] items-center text-sm font-medium text-ink-muted no-underline hover:text-accent">Amenities</a></li>
         </ul>
       </nav>
     </div>
   </section>
 
-  <!-- 1. Cardio Equipment: image-left 7 / 5 split -->
+  <!-- 1. Cardio -->
   <section id="cardio" class="border-b border-rule/80 bg-ground">
-    <div class="site-container py-16 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <div class="lg:col-span-7">
-        <PhotoSlot
-          name="facilities-cardio"
-          alt="Cardio equipment area at Fusion Fit Hazratganj"
-          caption="Cardio equipment zone with machines spaced across the floor"
-          ratio="16/10"
-          aspectClass="aspect-[16/10]"
-          width={1280}
-          height={800}
+    <div class="site-container py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-7 overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-surface" data-reveal>
+        <img
+          src={SITE.media.cardio}
+          alt="Row of elliptical cross-trainers at Fusion Fit Hazratganj"
+          width="1600"
+          height="1067"
           loading="eager"
           fetchpriority="high"
+          decoding="sync"
+          class="w-full aspect-[16/10] object-cover object-[78%_50%]"
         />
       </div>
-      <div class="lg:col-span-5 space-y-4">
+      <div class="lg:col-span-5 space-y-3" data-reveal style="--reveal-delay: 80ms">
         <h2 class="font-display text-[clamp(1.625rem,1.25rem+1.2vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
           Cardio equipment
         </h2>
-        <p class="text-base leading-[1.68] text-ink-muted max-w-[46ch]">
-          The cardio section provides dedicated space for warm-ups, steady-state conditioning and endurance work alongside the main strength area.
-        </p>
-        <p class="text-sm leading-relaxed text-ink-subtle max-w-[44ch]">
-          Kept clean and well maintained so stations are comfortable to use throughout the day.
+        <p class="text-base leading-relaxed text-ink-muted max-w-[42ch]">
+          Dedicated cardio machines for warm-ups, steady conditioning and endurance sessions.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- 2. Strength Training Equipment: reversed 5 / 7 split on elevated surface -->
+  <!-- 2. Strength -->
   <section id="strength" class="border-b border-rule/80 bg-surface">
-    <div class="site-container py-16 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <div class="lg:col-span-5 order-2 lg:order-1 space-y-4">
+    <div class="site-container py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-5 order-2 lg:order-1 space-y-3" data-reveal style="--reveal-delay: 80ms">
         <h2 class="font-display text-[clamp(1.625rem,1.25rem+1.2vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
           Strength training equipment
         </h2>
-        <p class="text-base leading-[1.68] text-ink-muted max-w-[46ch]">
-          A complete range of strength machines supports controlled resistance training across upper body, lower body and core muscle groups.
-        </p>
-        <p class="text-sm leading-relaxed text-ink-subtle max-w-[44ch]">
-          Trainers are present on the floor to assist members navigating the setup and equipment layout.
+        <p class="text-base leading-relaxed text-ink-muted max-w-[42ch]">
+          Resistance machines and cable stations arranged for full-body strength sessions, with helpful trainers on the floor.
         </p>
       </div>
-      <div class="lg:col-span-7 order-1 lg:order-2">
-        <PhotoSlot
-          name="facilities-strength-machines"
-          alt="Strength training machines across the floor at Fusion Fit"
-          caption="Strength training machines arranged along the main floor"
-          ratio="16/10"
-          aspectClass="aspect-[16/10]"
-          width={1280}
-          height={800}
+      <div class="lg:col-span-7 order-1 lg:order-2 overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-ground" data-reveal>
+        <img
+          src={SITE.media.strengthFloor}
+          alt="Strength machines, shoulder press and cable tower at Fusion Fit Hazratganj"
+          width="1600"
+          height="1066"
+          loading="lazy"
+          decoding="async"
+          class="w-full aspect-[16/10] object-cover object-center"
         />
       </div>
     </div>
   </section>
 
-  <!-- 3. Free Weights: editorial diptych + ruled specification ledger -->
+  <!-- 3. Free Weights diptych -->
   <section id="free-weights" class="border-b border-rule/80 bg-ground">
-    <div class="site-container py-16 sm:py-20 lg:py-24 space-y-12">
-      <div class="max-w-2xl space-y-3">
+    <div class="site-container py-14 sm:py-20 space-y-10">
+      <div class="max-w-xl space-y-2.5" data-reveal>
         <h2 class="font-display text-[clamp(1.625rem,1.25rem+1.2vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
           Free weights and lifting stations
         </h2>
-        <p class="text-base leading-relaxed text-ink-muted">
-          Core essentials for free-weight progression — dumbbells, barbells, bench press stations and weight plates — set out with space to train comfortably.
+        <p class="text-base text-ink-muted">
+          Dumbbells, barbells, bench press stations and weight plates ready for daily progression.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
-        <div class="md:col-span-7">
-          <PhotoSlot
-            name="facilities-dumbbells-rack"
-            alt="Dumbbell rack inside Fusion Fit Hazratganj"
-            caption="Dumbbell rack lined across the free-weights wall"
-            ratio="3/2"
-            aspectClass="aspect-[3/2]"
-            width={1200}
-            height={800}
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-6">
+        <div class="md:col-span-7 overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-surface md:h-[24rem] lg:h-[28rem]" data-reveal>
+          <img
+            src={SITE.media.freeWeights}
+            alt="Free-weight zone with Fusion Fit rack, dumbbells, benches and weight plates"
+            width="1064"
+            height="684"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[3/2] md:aspect-auto md:h-full object-cover object-center"
           />
         </div>
-        <div class="md:col-span-5">
-          <PhotoSlot
-            name="facilities-bench-press"
-            alt="Bench press station with barbell and weight plates at Fusion Fit"
-            caption="Bench press station with barbell and weight plates"
-            ratio="4/3"
-            aspectClass="aspect-[4/3] md:h-full md:aspect-auto"
-            width={960}
-            height={720}
+        <div class="md:col-span-5 overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-surface md:h-[24rem] lg:h-[28rem]" data-reveal style="--reveal-delay: 80ms">
+          <img
+            src={SITE.media.benchPress}
+            alt="Decline bench press with barbell beside sunlit windows at Fusion Fit Hazratganj"
+            width="1600"
+            height="1066"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[4/3] md:aspect-auto md:h-full object-cover object-center"
           />
         </div>
       </div>
 
-      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 border-t border-rule pt-8 list-none m-0 p-0">
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-rule pt-7 list-none m-0 p-0" data-reveal>
         {freeWeightItems.map((item) => (
-          <li class="space-y-1.5">
-            <h3 class="font-display text-lg font-semibold text-ink">{item.name}</h3>
-            <p class="text-sm leading-relaxed text-ink-muted">{item.detail}</p>
+          <li class="space-y-1">
+            <h3 class="font-display text-base font-semibold text-ink">{item.name}</h3>
+            <p class="text-sm text-ink-muted">{item.detail}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- 4. Sauna: warm cedar-charcoal tonal band -->
+  <!-- 4. Open floor (real uploaded studio zone) -->
+  <section id="open-floor" class="border-b border-rule/80 bg-surface">
+    <div class="site-container py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-7 overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-ground" data-reveal>
+        <img
+          src={SITE.media.openFloor}
+          alt="Hardwood open training floor with blue overhead rig, suspension straps and mats at Fusion Fit Hazratganj"
+          width="1600"
+          height="1066"
+          loading="lazy"
+          decoding="async"
+          class="w-full aspect-[16/10] object-cover object-center"
+        />
+      </div>
+      <div class="lg:col-span-5 space-y-3" data-reveal style="--reveal-delay: 80ms">
+        <h2 class="font-display text-[clamp(1.625rem,1.25rem+1.2vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
+          Open training floor
+        </h2>
+        <p class="text-base leading-relaxed text-ink-muted max-w-[42ch]">
+          Wood-floored space with overhead rig, mats and open room for mobility and bodyweight sessions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Sauna (warm cedar tonal band) -->
   <section id="sauna" class="border-b border-rule/80 bg-sauna">
-    <div class="site-container py-16 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-      <div class="lg:col-span-7">
+    <div class="site-container py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+      <div class="lg:col-span-5 space-y-3 border-s-2 border-accent/80 ps-6" data-reveal>
+        <h2 class="font-display text-[clamp(1.625rem,1.25rem+1.2vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
+          Sauna
+        </h2>
+        <p class="text-base leading-relaxed text-ink-muted max-w-[40ch]">
+          On-site sauna available for unwinding after training. Ask the front desk for current timings and usage guidelines.
+        </p>
+      </div>
+      <div class="lg:col-span-7" data-reveal style="--reveal-delay: 80ms">
         <PhotoSlot
           name="facilities-sauna"
           alt="Sauna interior at Fusion Fit Hazratganj"
-          caption="Sauna room interior — warm timber finish and seating"
+          caption="Sauna interior photo not yet supplied"
           ratio="16/10"
           aspectClass="aspect-[16/10]"
           width={1280}
           height={800}
         />
       </div>
-      <div class="lg:col-span-5 space-y-4 border-s-2 border-accent/80 ps-6">
-        <h2 class="font-display text-[clamp(1.625rem,1.25rem+1.2vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
-          Sauna
-        </h2>
-        <p class="text-base leading-[1.68] text-ink-muted max-w-[42ch]">
-          Unwind after heavy training with on-site sauna access right inside the Hazratganj facility. Ask at the front desk for current availability and usage guidance.
-        </p>
-      </div>
     </div>
   </section>
 
-  <!-- 5. Practical amenities: 3-column architectural gallery -->
+  <!-- 6. Practical amenities (clean typographic row — zero empty placeholder clutter) -->
   <section id="amenities" class="border-b border-rule/80 bg-surface">
-    <div class="site-container py-16 sm:py-20 lg:py-24 space-y-10">
-      <div class="max-w-xl space-y-2.5">
-        <h2 class="font-display text-[clamp(1.625rem,1.25rem+1.2vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
-          Everyday amenities
-        </h2>
-        <p class="text-base text-ink-muted">
-          Practical essentials that make regular visits straightforward.
-        </p>
-      </div>
+    <div class="site-container py-14 sm:py-20 space-y-8">
+      <h2 class="font-display text-[clamp(1.625rem,1.25rem+1.2vw,2.15rem)] font-semibold tracking-[-0.025em] text-ink" data-reveal>
+        Everyday amenities
+      </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-        {practicalAmenities.map(({ name, photo, alt, caption, icon: Icon, detail }) => (
-          <article class="space-y-4">
-            <PhotoSlot
-              name={photo}
-              alt={alt}
-              caption={caption}
-              ratio="4/3"
-              aspectClass="aspect-[4/3]"
-              width={960}
-              height={720}
-              compact={true}
-            />
-            <div class="space-y-1.5 pt-1">
-              <h3 class="flex items-center gap-2 font-display text-lg font-semibold text-ink">
-                <Icon size={17} stroke-width={1.75} class="text-accent shrink-0" aria-hidden="true" />
-                <span>{name}</span>
-              </h3>
-              <p class="text-sm leading-relaxed text-ink-muted">{detail}</p>
-            </div>
-          </article>
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 list-none m-0 p-0">
+        {practicalAmenities.map(({ name, icon: Icon, detail }, index) => (
+          <li
+            data-reveal
+            style={`--reveal-delay: ${index * 65}ms`}
+            class="border-t border-rule-interactive/60 pt-5 space-y-2"
+          >
+            <h3 class="flex items-center gap-2.5 font-display text-lg font-semibold text-ink">
+              <Icon size={18} stroke-width={1.75} class="text-accent shrink-0" aria-hidden="true" />
+              <span>{name}</span>
+            </h3>
+            <p class="text-sm leading-relaxed text-ink-muted">{detail}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <!-- Bottom call-to-action -->
+  <!-- Bottom CTA -->
   <section class="bg-ground">
-    <div class="site-container py-16 sm:py-20 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-      <div class="space-y-2 max-w-lg">
-        <h2 class="font-display text-2xl sm:text-[1.75rem] font-semibold text-ink">
-          Interested in joining?
-        </h2>
-        <p class="text-sm sm:text-base text-ink-muted">
-          Contact Fusion Fit Hazratganj directly for current membership details or to stop by and see the space.
-        </p>
+    <div class="site-container py-14 sm:py-18 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div class="space-y-1">
+        <h2 class="font-display text-2xl font-semibold text-ink">Ready to compare plans?</h2>
+        <p class="text-sm sm:text-base text-ink-muted">1, 3, 6 and 12 month options starting at ₹3,000.</p>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="/membership" class="btn-primary">
-          Membership enquiries
-        </a>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="/membership" class="btn-primary">View membership pricing</a>
         <a href={SITE.contact.phoneHref} class="btn-secondary">
           <Phone size={16} stroke-width={1.85} aria-hidden="true" />
           <span class="tabular-nums">{SITE.contact.phoneDisplay}</span>

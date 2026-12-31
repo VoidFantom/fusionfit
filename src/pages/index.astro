@@ -1,123 +1,79 @@
 ---
-import { Phone, MessageCircle, MapPin, Star, ArrowUpRight } from '@lucide/astro';
+import {
+  Phone,
+  MessageCircle,
+  ArrowUpRight,
+  Flame,
+  Lock,
+  Droplets,
+  Car,
+} from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PhotoSlot from '../components/PhotoSlot.astro';
+import HeroVideo from '../components/HeroVideo.astro';
+import MembershipPricing from '../components/MembershipPricing.astro';
 import HoursTable from '../components/HoursTable.astro';
 import { SITE } from '../data/site.js';
+
+const amenities = [
+  { name: 'Sauna', icon: Flame },
+  { name: 'Lockers', icon: Lock },
+  { name: 'Showers and restrooms', icon: Droplets },
+  { name: 'Parking', icon: Car },
+];
 ---
 
 <BaseLayout
-  description="Fusion Fit is a gym and fitness centre on Ashok Marg, Hazratganj, Lucknow. Cardio equipment, strength training, free weights, sauna, lockers, showers and parking. Rated 4.7/5 across 563 Google reviews."
+  description="Fusion Fit Gym on Ashok Marg, Hazratganj, Lucknow. Cardio, strength training, free weights, sauna, lockers, showers and parking. Rated 4.7/5 from 563 Google reviews. Plans from ₹3,000."
   includeSchema={true}
+  overlayHeader={true}
 >
-  <!-- Hero: Asymmetric editorial split -->
-  <section class="relative border-b border-rule/80 bg-ground">
-    <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch py-10 sm:py-14 lg:py-0">
-      <div class="lg:col-span-6 flex flex-col justify-between lg:py-16 xl:py-20 hero-enter">
-        <div class="space-y-6">
-          <p class="inline-flex items-center gap-2 text-sm text-ink-muted">
-            <MapPin size={15} stroke-width={1.75} class="text-accent shrink-0" aria-hidden="true" />
-            <span>Hazratganj, Lucknow</span>
-          </p>
+  <!-- 1. Full-screen video hero with overlaid identity, trust strip & pause control -->
+  <HeroVideo />
 
-          <h1 class="font-display text-[clamp(2.35rem,1.4rem+3.4vw,4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink max-w-[14ch]">
-            A focused space for strength and conditioning
-          </h1>
-
-          <p class="max-w-[46ch] text-base sm:text-lg leading-relaxed text-ink-muted">
-            Full cardio and strength floors, dumbbells, barbells, bench press stations and an on-site sauna on Ashok Marg, behind Tata Motors.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="/facilities" class="btn-primary">
-              Explore facilities
-            </a>
-            <a href="/membership" class="btn-secondary">
-              Membership enquiries
-            </a>
-          </div>
-        </div>
-
-        <!-- Verified trust indicators grounded strictly in supplied data -->
-        <dl class="mt-10 lg:mt-14 pt-6 border-t border-rule grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5">
-          <div>
-            <dt class="text-xs text-ink-muted">Google rating</dt>
-            <dd class="mt-1.5 flex items-center gap-1.5 font-display text-xl sm:text-2xl font-semibold text-ink tabular-nums">
-              <Star size={18} stroke-width={1.75} class="text-accent fill-accent shrink-0" aria-hidden="true" />
-              <span>{SITE.rating.value}/{SITE.rating.scale}</span>
-            </dd>
-          </div>
-          <div>
-            <dt class="text-xs text-ink-muted">Google reviews</dt>
-            <dd class="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-ink tabular-nums">
-              {SITE.rating.reviewCount}
-            </dd>
-          </div>
-          <div class="col-span-2 sm:col-span-1">
-            <dt class="text-xs text-ink-muted">Monday to Saturday</dt>
-            <dd class="mt-1.5 text-sm sm:text-[0.9375rem] font-semibold text-ink tabular-nums leading-snug pt-0.5">
-              6:00 AM – 11:30 PM
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="lg:col-span-6 lg:py-10 xl:py-12 flex hero-enter-delayed">
-        <PhotoSlot
-          name="hero-main-floor"
-          alt="Main training floor at Fusion Fit Hazratganj showing spacious strength and cardio layout"
-          caption="Main training floor — wide view showing natural depth, machines and floor spacing"
-          ratio="4/5"
-          aspectClass="aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto"
-          fill={true}
-          width={1280}
-          height={1600}
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- Introduction & verified review themes (distinct surface band) -->
+  <!-- 2. Concise introduction + establishing gym photograph -->
   <section class="border-b border-rule/80 bg-surface">
-    <div class="site-container py-16 sm:py-20 lg:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <div class="lg:col-span-5">
-          <h2 class="font-display text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-ink max-w-[18ch]">
-            Straightforward training in central Lucknow
+    <div class="site-container py-14 sm:py-20 lg:py-24 space-y-10 lg:space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end" data-reveal>
+        <div class="lg:col-span-6">
+          <h2 class="font-display text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] font-semibold tracking-[-0.025em] text-ink max-w-[18ch]">
+            A spacious training floor in Hazratganj
           </h2>
         </div>
 
-        <div class="lg:col-span-7 space-y-5 max-w-[60ch]">
-          <p class="text-base sm:text-[1.0625rem] leading-[1.68] text-ink-muted">
-            Located on the second floor of 12 Ashok Marg in Prem Nagar, Fusion Fit brings together cardio equipment, resistance machines and free weights alongside practical essentials like lockers, showers, restrooms, parking and a sauna.
+        <div class="lg:col-span-6 space-y-4 max-w-[52ch]">
+          <p class="text-base leading-relaxed text-ink-muted">
+            Second floor, 12 Ashok Marg behind Tata Motors — dedicated cardio, strength machines, free weights and recovery essentials under one roof.
           </p>
-          <p class="text-base sm:text-[1.0625rem] leading-[1.68] text-ink-muted">
-            Whether you prefer an early morning session before work or late-evening strength training, the Hazratganj branch operates from 6:00 AM to 11:30 PM Monday through Saturday, and 8:00 AM to 4:00 PM on Sundays.
-          </p>
-          <div class="pt-1">
-            <a href="/about" class="text-link">
-              Read more about Fusion Fit
-            </a>
-          </div>
+          <a href="/about" class="text-link min-h-[36px]">
+            About Fusion Fit
+          </a>
         </div>
       </div>
 
-      <!-- Review themes strip (explicitly attributed as general themes, not fabricated quotes) -->
-      <div class="mt-14 pt-10 border-t border-rule">
-        <p class="text-sm text-ink-muted mb-6">
-          Recurring themes highlighted across {SITE.rating.reviewCount} public Google reviews
+      <figure class="space-y-3" data-reveal>
+        <div class="media-zoom overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-ground">
+          <img
+            src={SITE.media.mainFloor}
+            alt="Wide view of the main gym floor at Fusion Fit Hazratganj with strength machines, dumbbells, benches and members training"
+            width="1600"
+            height="1067"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[16/10] sm:aspect-[21/10] object-cover object-center"
+          />
+        </div>
+      </figure>
+
+      <!-- Compact review-themes strip (honest summary, not fake quotes) -->
+      <div class="border-t border-rule pt-6 flex flex-col md:flex-row md:items-baseline justify-between gap-4" data-reveal>
+        <p class="text-sm text-ink-muted shrink-0">
+          Highlighted in {SITE.rating.reviewCount} Google reviews ({SITE.rating.value}/{SITE.rating.scale})
         </p>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-6 list-none m-0 p-0">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink list-none m-0 p-0">
           {SITE.reviewThemes.map((theme) => (
-            <li class="border-t border-rule-interactive/60 pt-4">
-              <p class="font-display text-base font-semibold text-ink">
-                {theme.title}
-              </p>
-              <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                {theme.note}
-              </p>
+            <li class="inline-flex items-center gap-2">
+              <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-accent shrink-0"></span>
+              <span>{theme.title}</span>
             </li>
           ))}
         </ul>
@@ -125,204 +81,203 @@ import { SITE } from '../data/site.js';
     </div>
   </section>
 
-  <!-- Facilities preview: staggered editorial showcase (not uniform cards) -->
+  <!-- 3. Authentic facilities gallery (staggered visual layout, zero empty placeholders) -->
   <section class="border-b border-rule/80 bg-ground">
-    <div class="site-container py-16 sm:py-20 lg:py-28 space-y-16 lg:space-y-24">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-rule pb-6">
-        <div class="space-y-2">
-          <h2 class="font-display text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] font-semibold tracking-[-0.025em] text-ink">
-            Inside the facility
-          </h2>
-          <p class="text-base text-ink-muted max-w-[52ch]">
-            Every zone is arranged for practical day-to-day training and recovery.
-          </p>
-        </div>
-        <a href="/facilities" class="text-link shrink-0">
-          View all facilities
+    <div class="site-container py-14 sm:py-20 lg:py-24 space-y-10 lg:space-y-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-rule pb-5" data-reveal>
+        <h2 class="font-display text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] font-semibold tracking-[-0.025em] text-ink">
+          Inside the gym
+        </h2>
+        <a href="/facilities" class="text-link shrink-0 min-h-[36px]">
+          Explore all facilities
         </a>
       </div>
 
-      <!-- Row 1: 7 / 5 split — Strength & free weights -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <div class="lg:col-span-7">
-          <PhotoSlot
-            name="home-strength-floor"
-            alt="Strength training machines and free-weight area at Fusion Fit"
-            caption="Strength training zone with machines, dumbbells and bench press stations"
-            ratio="16/10"
-            aspectClass="aspect-[16/10]"
-            width={1280}
-            height={800}
+      <!-- Lead asymmetric showcase: Free weights & bench press -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center" data-reveal>
+        <a
+          href="/facilities#free-weights"
+          class="lg:col-span-7 block media-zoom overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-surface"
+        >
+          <img
+            src={SITE.media.freeWeights}
+            alt="Free-weight floor with Fusion Fit rack, dumbbells, barbells, bench press stations and weight plates"
+            width="1064"
+            height="684"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[16/10] object-cover object-center"
           />
-        </div>
-        <div class="lg:col-span-5 space-y-4">
-          <h3 class="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.02em] text-ink">
-            Strength equipment and free weights
+        </a>
+        <div class="lg:col-span-5 space-y-3">
+          <h3 class="font-display text-2xl sm:text-[1.75rem] font-semibold text-ink">
+            Free weights and benches
           </h3>
-          <p class="text-base leading-relaxed text-ink-muted max-w-[44ch]">
-            Build your sessions around resistance machines alongside dumbbells, barbells, bench press stations and weight plates for compound and accessory work.
+          <p class="text-base leading-relaxed text-ink-muted max-w-[40ch]">
+            Dumbbells, barbells, bench press stations and organised weight plates with comfortable space to lift.
           </p>
-          <a href="/facilities#strength" class="text-link">
-            See strength and free weights
+          <a href="/facilities#free-weights" class="text-link min-h-[36px]">
+            View free weights
           </a>
         </div>
       </div>
 
-      <!-- Row 2: 5 / 7 reversed split — Cardio -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <div class="lg:col-span-5 order-2 lg:order-1 space-y-4">
-          <h3 class="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.02em] text-ink">
-            Cardio floor
-          </h3>
-          <p class="text-base leading-relaxed text-ink-muted max-w-[44ch]">
-            Dedicated cardio equipment gives you room to warm up before lifting or complete focused endurance sessions in a clean, well-ventilated setting.
-          </p>
-          <a href="/facilities#cardio" class="text-link">
-            See cardio equipment
+      <!-- 3-column authentic photo grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <article class="space-y-3" data-reveal style="--reveal-delay: 0ms">
+          <a
+            href="/facilities#strength"
+            class="block media-zoom overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-surface"
+          >
+            <img
+              src={SITE.media.strengthFloor}
+              alt="Strength training machines and cable stations at Fusion Fit Hazratganj"
+              width="1600"
+              height="1066"
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[4/3] object-cover object-center"
+            />
           </a>
-        </div>
-        <div class="lg:col-span-7 order-1 lg:order-2">
-          <PhotoSlot
-            name="home-cardio-zone"
-            alt="Cardio equipment lined along the floor at Fusion Fit Hazratganj"
-            caption="Cardio equipment area showing spacing between stations"
-            ratio="16/10"
-            aspectClass="aspect-[16/10]"
-            width={1280}
-            height={800}
-          />
-        </div>
-      </div>
-
-      <!-- Row 3: 3-column photo + caption strip (recovery & convenience) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 pt-4">
-        <article class="space-y-4">
-          <PhotoSlot
-            name="home-sauna"
-            alt="Sauna interior at Fusion Fit Hazratganj"
-            caption="On-site sauna interior"
-            ratio="4/3"
-            aspectClass="aspect-[4/3]"
-            width={960}
-            height={720}
-            compact={true}
-          />
-          <div class="space-y-1.5">
-            <h3 class="font-display text-xl font-semibold text-ink">Sauna</h3>
-            <p class="text-sm leading-relaxed text-ink-muted">
-              An on-site sauna available to wind down after a demanding session.
-            </p>
+          <div>
+            <h3 class="font-display text-lg font-semibold text-ink">Strength equipment</h3>
+            <p class="mt-1 text-sm text-ink-muted">Resistance machines for full-body training.</p>
           </div>
         </article>
 
-        <article class="space-y-4">
-          <PhotoSlot
-            name="home-locker-room"
-            alt="Lockers, showers and restroom facilities at Fusion Fit"
-            caption="Lockers, showers and restrooms"
-            ratio="4/3"
-            aspectClass="aspect-[4/3]"
-            width={960}
-            height={720}
-            compact={true}
-          />
-          <div class="space-y-1.5">
-            <h3 class="font-display text-xl font-semibold text-ink">Lockers and showers</h3>
-            <p class="text-sm leading-relaxed text-ink-muted">
-              Secure storage lockers plus shower and restroom facilities for daily convenience.
-            </p>
+        <article class="space-y-3" data-reveal style="--reveal-delay: 75ms">
+          <a
+            href="/facilities#cardio"
+            class="block media-zoom overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-surface"
+          >
+            <img
+              src={SITE.media.cardio}
+              alt="Row of elliptical cardio machines against wood panelling at Fusion Fit Hazratganj"
+              width="1600"
+              height="1067"
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[4/3] object-cover object-[78%_50%]"
+            />
+          </a>
+          <div>
+            <h3 class="font-display text-lg font-semibold text-ink">Cardio machines</h3>
+            <p class="mt-1 text-sm text-ink-muted">Warm-ups, conditioning and endurance work.</p>
           </div>
         </article>
 
-        <article class="space-y-4">
-          <PhotoSlot
-            name="home-entrance-exterior"
-            alt="Entrance and parking area outside Fusion Fit on Ashok Marg"
-            caption="Building entrance and parking on Ashok Marg"
-            ratio="4/3"
-            aspectClass="aspect-[4/3]"
-            width={960}
-            height={720}
-            compact={true}
-          />
-          <div class="space-y-1.5">
-            <h3 class="font-display text-xl font-semibold text-ink">Parking</h3>
-            <p class="text-sm leading-relaxed text-ink-muted">
-              On-site parking access for members travelling to Prem Nagar, Hazratganj.
-            </p>
+        <article class="space-y-3" data-reveal style="--reveal-delay: 150ms">
+          <a
+            href="/facilities#open-floor"
+            class="block media-zoom overflow-hidden rounded-[var(--radius-frame)] border border-rule bg-surface"
+          >
+            <img
+              src={SITE.media.openFloor}
+              alt="Open wooden-floored training zone with overhead rig, mats and suspension straps at Fusion Fit"
+              width="1600"
+              height="1066"
+              loading="lazy"
+              decoding="async"
+              class="w-full aspect-[4/3] object-cover object-center"
+            />
+          </a>
+          <div>
+            <h3 class="font-display text-lg font-semibold text-ink">Open training floor</h3>
+            <p class="mt-1 text-sm text-ink-muted">Spacious hardwood zone with overhead rig.</p>
           </div>
         </article>
       </div>
+
+      <!-- Restrained amenities bar (no placeholder boxes) -->
+      <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 border-t border-rule pt-8 list-none m-0 p-0" data-reveal>
+        {amenities.map(({ name, icon: Icon }) => (
+          <li class="flex items-center gap-3 text-sm font-medium text-ink">
+            <Icon size={18} stroke-width={1.75} class="text-accent shrink-0" aria-hidden="true" />
+            <span>{name}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <!-- Location & operating hours preview -->
-  <section class="border-b border-rule/80 bg-surface">
-    <div class="site-container py-16 sm:py-20 lg:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <div class="lg:col-span-6 space-y-6 border-s-2 border-accent ps-6 sm:ps-8">
-          <h2 class="font-display text-[clamp(1.625rem,1.2rem+1.4vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
-            Find us on Ashok Marg
+  <!-- 4. Membership Pricing Preview -->
+  <section id="membership-pricing" class="border-b border-rule/80 bg-surface">
+    <div class="site-container py-14 sm:py-20 lg:py-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal>
+        <div class="space-y-2 max-w-xl">
+          <h2 class="font-display text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] font-semibold tracking-[-0.025em] text-ink">
+            Membership pricing
           </h2>
-
-          <address class="not-italic text-base leading-relaxed text-ink-muted space-y-1 max-w-md">
-            <p class="text-ink font-medium">{SITE.address.line1}</p>
-            <p>{SITE.address.landmark}</p>
-            <p>{SITE.address.locality}, {SITE.address.region}</p>
-          </address>
-
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
-            <a
-              href={SITE.contact.phoneHref}
-              class="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-ink no-underline transition-colors hover:text-accent tabular-nums"
-            >
-              <Phone size={17} stroke-width={1.85} class="text-accent shrink-0" aria-hidden="true" />
-              <span>{SITE.contact.phoneDisplay}</span>
-            </a>
-            <a
-              href={SITE.contact.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink-muted no-underline transition-colors hover:text-accent"
-            >
-              <MessageCircle size={16} stroke-width={1.75} class="text-accent shrink-0" aria-hidden="true" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-
-          <div class="pt-1">
-            <a
-              href={SITE.maps.directionsHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary"
-            >
-              <span>Get directions on Google Maps</span>
-              <ArrowUpRight size={16} stroke-width={1.85} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 lg:pt-2 space-y-6">
-          <h3 class="font-display text-xl font-semibold text-ink">Operating hours</h3>
-          <HoursTable />
-          <p class="text-sm text-ink-muted">
-            Need help locating the building or confirming holiday timings? Call the front desk before visiting.
+          <p class="text-base text-ink-muted">
+            Four duration options. Message or call the front desk to join.
           </p>
         </div>
+      </div>
+
+      <MembershipPricing compact={true} showFooterLink={true} />
+    </div>
+  </section>
+
+  <!-- 5. Opening hours, location & contact -->
+  <section class="border-b border-rule/80 bg-ground">
+    <div class="site-container py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-6 space-y-5 border-s-2 border-accent ps-6 sm:ps-8" data-reveal>
+        <h2 class="font-display text-[clamp(1.625rem,1.2rem+1.4vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
+          Visit Hazratganj
+        </h2>
+
+        <address class="not-italic text-base leading-relaxed text-ink-muted space-y-0.5 max-w-md">
+          <p class="text-ink font-medium">{SITE.address.line1}</p>
+          <p>{SITE.address.landmark}</p>
+          <p>{SITE.address.locality}, {SITE.address.region}</p>
+        </address>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+          <a
+            href={SITE.contact.phoneHref}
+            class="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-ink no-underline transition-colors hover:text-accent tabular-nums"
+          >
+            <Phone size={17} stroke-width={1.85} class="text-accent shrink-0" aria-hidden="true" />
+            <span>{SITE.contact.phoneDisplay}</span>
+          </a>
+          <a
+            href={SITE.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink-muted no-underline transition-colors hover:text-accent"
+          >
+            <MessageCircle size={16} stroke-width={1.75} class="text-accent shrink-0" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <a
+          href={SITE.maps.directionsHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          <span>Get directions</span>
+          <ArrowUpRight size={16} stroke-width={1.85} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="lg:col-span-6 space-y-4" data-reveal style="--reveal-delay: 80ms">
+        <h3 class="font-display text-xl font-semibold text-ink">Opening hours</h3>
+        <HoursTable />
       </div>
     </div>
   </section>
 
-  <!-- Closing call-to-action -->
-  <section class="bg-ground">
-    <div class="site-container py-16 sm:py-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-      <div class="space-y-2.5 max-w-xl">
+  <!-- 6. Final call-to-action -->
+  <section class="bg-surface">
+    <div class="site-container py-14 sm:py-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6" data-reveal>
+      <div class="space-y-1.5 max-w-lg">
         <h2 class="font-display text-[clamp(1.625rem,1.25rem+1.2vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
-          Enquire about membership
+          Ready to visit?
         </h2>
-        <p class="text-base leading-relaxed text-ink-muted">
-          Speak directly with the Fusion Fit Hazratganj team for current membership options, fees and walk-in visits.
+        <p class="text-base text-ink-muted">
+          Call the front desk or drop a WhatsApp message for membership enquiries.
         </p>
       </div>
 
@@ -331,8 +286,14 @@ import { SITE } from '../data/site.js';
           <Phone size={17} stroke-width={1.85} aria-hidden="true" />
           <span class="tabular-nums">Call {SITE.contact.phoneDisplay}</span>
         </a>
-        <a href="/contact" class="btn-secondary">
-          Contact and map
+        <a
+          href={SITE.contact.whatsappMembershipHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          <MessageCircle size={17} stroke-width={1.75} aria-hidden="true" />
+          <span>WhatsApp</span>
         </a>
       </div>
     </div>
